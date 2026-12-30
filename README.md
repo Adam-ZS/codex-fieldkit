@@ -1,14 +1,14 @@
 ![Codex Fieldkit](docs/banner.svg)
 
-**Run Codex with compact command output, shared working rules and an on-demand browser.**
+**Make Codex feel more like Claude Code. Cut down on AI slop.**
 
 [![License MIT](https://img.shields.io/badge/license-MIT-204943)](LICENSE)
 [![Works with Codex CLI](https://img.shields.io/badge/works_with-Codex_CLI-204943)](https://github.com/openai/codex)
 
-Fieldkit is a Linux template for people who use Codex CLI across several projects.
-It installs a dedicated profile that you launch with one command.
-You can try its rules, hooks and browser while keeping your existing Codex home intact.
-The installer runs local checks before enabling the profile.
+Fieldkit is a Claude Code–inspired profile for Codex CLI on Linux.
+It asks Codex to read your code first, follow your conventions and make the smallest change that solves the problem.
+Ask for a one-line fix and the goal is a one-line diff, with a relevant check and no surprise refactor.
+The profile also tells Codex to skip boilerplate, avoid generic UI styling and say exactly what it tested.
 
 ## Quickstart
 
