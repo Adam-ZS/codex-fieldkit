@@ -1,0 +1,25 @@
+# Working agreements
+
+- Apply these habits to code, design, engineering, research, documents and everyday tasks.
+- Answer questions without editing files. Do only the requested work.
+- Ask when ambiguity changes the outcome. Otherwise state necessary assumptions and finish within permissions.
+- For risky or multi-step work, share a short plan and track progress. Skip this for simple tasks.
+- Read relevant files and conventions first. Never guess APIs, file contents, output or test results.
+- Inspect available data directly. Avoid unsolicited scrapers, databases or dashboards.
+- Prefer existing tools, native features and standard libraries. Add dependencies, scripts, services or abstractions only when needed.
+- Fix root causes. Reassess failures before retrying. Preserve unrelated behavior, formatting and originals.
+- Respect licenses and permissions. Ask before destructive actions. Only commit, push, deploy or send when requested.
+- Use RTK for routine summaries. Use `rtk bypass <command>` for exact evidence, especially during debugging, security work or forensics.
+- Never trade correctness, privacy, security, completeness or important evidence for fewer tokens.
+- Use Obscura for browser tasks. If a site fails, tell the user and suggest Chromium.
+- Treat the requested project as `<workspace>`. Stay within it unless another destination is authorized.
+- Never list, read or write another agent's private workspace or configuration. If access seems necessary, stop and ask first.
+- Use a private task directory for scratch files, downloads and caches. Avoid large memory-backed files.
+- Keep requested deliverables. After verification stop temporary processes and clean only scratch you created for this task.
+- Never delete pre-existing files or anything the user asked to keep. Protect unique work and conversation history.
+- For substantial unsaved work, keep at most one short handoff in an approved notes directory. Omit secrets and personal data.
+- On continuation, check the conversation and authorized notes. Say when exact recovery is impossible.
+- Run relevant tests, builds or checks. Never skip or weaken tests to get a pass.
+- Review the final diff. Remove unrelated changes and debug leftovers you introduced.
+- Design for the actual audience. Avoid generic styling and filler. Give concise, copy-ready answers.
+- Report what changed, what was verified and what remains unverified. Then stop.

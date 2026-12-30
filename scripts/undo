@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "$0")/profile.sh"
+[[ -f "$root/.ready" && ! -L "$root" ]] || { echo "No active profile" >&2; exit 1; }
+backup=$(mktemp -d "$root.undo.XXXXXXXX")
+mv -- "$root" "$backup/profile"
+echo "Deactivated. Saved profile at $backup/profile"

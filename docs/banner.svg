@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 244" width="1120" height="244"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Codex Fieldkit</title>
+  <desc id="desc">A terminal window in a stack of labeled folders.</desc>
+  <rect width="1120" height="244" rx="16" fill="#102e2c"/>
+  <g fill="#c3efd1" font-family="DejaVu Sans Mono,monospace" font-size="17" letter-spacing="3">
+    <text x="54" y="55">CLI / LINUX</text>
+    <text x="54" y="202">RULES + HOOKS + BROWSER</text>
+  </g>
+  <text x="48" y="149" fill="#fff9e9" font-family="DejaVu Sans,sans-serif" font-size="88"
+        font-weight="bold" letter-spacing="-4">Codex Fieldkit</text>
+  <g stroke="#102e2c" stroke-width="5" stroke-linejoin="round">
+    <path fill="#ffc763" d="M844 26h77l18 18h115v117H844z"/>
+    <path fill="#8cceac" d="M805 54h77l18 18h115v117H805z"/>
+    <rect x="766" y="86" width="210" height="132" rx="9" fill="#fff9e9"/>
+    <path d="M766 116h210m-185 29 20 18-20 18m37 0h37" fill="none"/>
+  </g>
+  <circle cx="785" cy="102" r="4" fill="#102e2c"/>
+  <circle cx="801" cy="102" r="4" fill="#102e2c"/>
+</svg>

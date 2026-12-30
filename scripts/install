@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+source ./profile.sh
+[[ $(uname -sm) == "Linux x86_64" ]] || { echo "Requires Linux x86_64" >&2; exit 1; }
+for tool in codex node git curl tar sha256sum python3 awk df grep install; do
+  command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
+done
+python3 -c 'import tomllib' || { echo "Requires Python 3.11+" >&2; exit 1; }
+ulimit -c 0
+mkdir -p -- "$(dirname "$root")"
+mkdir -- "$root" || { echo "Refusing to replace $root" >&2; exit 1; }
+# Only arm cleanup after exclusive creation succeeds.
+trap 'rm -rf -- "$root"' EXIT
+mkdir "$CODEX_HOME" "$root/bin" "$root/download"
+# Login startup files can replace PATH and hide the profile binaries.
+echo 'allow_login_shell = false' > "$CODEX_HOME/config.toml"
+cp ../AGENTS.md "$CODEX_HOME/AGENTS.md"
+archive="$root/download/package.tar.gz"
+
+check() {
+  local free avx=no
+  free=$(df -Pm "$root" | awk 'END {print $4}')
+  if grep -qw avx2 /proc/cpuinfo; then avx=yes; fi
+  printf '%s | free %s MiB | AVX2 %s\n' "$1" "$free" "$avx"
+  (( free >= $2 )) || { echo "Need $2 MiB free" >&2; exit 1; }
+}
+
+fetch() {
+  curl -q -fsSL --proto '=https' --retry 2 -o "$archive" "https://github.com/$1"
+  printf '%s  %s\n' "$2" "$archive" | sha256sum -c -
+}
+
+source ./rtk.sh
+source ./ponytail.sh
+source ./obscura.sh
+python3 -B verify.py
+rm -rf -- "$root/download"
+touch "$root/.ready"
+trap - EXIT
+echo "Installed $root"

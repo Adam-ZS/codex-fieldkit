@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "$0")/profile.sh"
+[[ -f "$root/.ready" ]] || { echo "Run scripts/install first" >&2; exit 1; }
+if (( $# == 0 )); then set -- codex; fi
+exec "$@"
