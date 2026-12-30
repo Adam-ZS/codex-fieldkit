@@ -2,6 +2,11 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 source ./profile.sh
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+  echo "Usage: ./scripts/install [-f TOPIC] ... (Linux x86-64 Codex profile)"
+  echo "See python3 scripts/rules.py --help for topics."
+  exit 0
+fi
 [[ $(uname -sm) == "Linux x86_64" ]] || { echo "Requires Linux x86_64" >&2; exit 1; }
 for tool in codex node git curl tar sha256sum python3 awk df grep install; do
   command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
@@ -15,7 +20,11 @@ trap 'rm -rf -- "$root"' EXIT
 mkdir "$CODEX_HOME" "$root/bin" "$root/download"
 # Login startup files can replace PATH and hide the profile binaries.
 echo 'allow_login_shell = false' > "$CODEX_HOME/config.toml"
-cp ../AGENTS.md "$CODEX_HOME/AGENTS.md"
+python3 -B rules.py prompt "$@" > "$CODEX_HOME/AGENTS.md"
+cat >> "$CODEX_HOME/AGENTS.md" <<'RULES'
+- Let RTK filter routine commands. Use `rtk bypass <command>` when exact output matters.
+- Use Obscura for browser tasks. If a site fails, tell the user and suggest Chromium.
+RULES
 archive="$root/download/package.tar.gz"
 
 check() {

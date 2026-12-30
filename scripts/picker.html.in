@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fieldkit · Rule picker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#102e2c;background:#f7f5eb}
+header{background:#102e2c;color:#fff9e9}
+header div,main{max-width:1160px;margin:auto;padding:28px}
+header div,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:30px;letter-spacing:-1px}
+header span{color:#c3efd1}
+main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px}
+h1,h2{letter-spacing:-.6px;font-size:24px;margin:0}
+p{margin:8px 0 20px}
+label,legend,button{font-weight:600}
+select,button,pre{font:inherit;color:inherit;border:1px solid #80978d;border-radius:6px;background:white}
+button,select{padding:10px 14px;white-space:nowrap;cursor:pointer;min-height:46px}
+button:hover,button:focus-visible{border-color:#102e2c;background:#fff0c1}
+button.primary{background:#ffcb6a;color:#102e2c;border-color:#102e2c;font-weight:700}
+button.primary:hover{background:#ffdc98}
+button{min-width:135px}select{width:100%;margin-top:6px}
+fieldset{margin:24px 0 16px;padding:0;border:0;min-width:0}
+legend{padding:0 0 8px}
+#topics{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#topics label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:500}
+input{margin:0;width:20px;height:20px;accent-color:#126450}
+pre{font:15px/1.6 ui-monospace,monospace;display:block;padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;resize:vertical;width:100%;height:400px;margin:12px 0 18px}
+output{font-variant-numeric:tabular-nums;color:#29604d}
+#status{min-height:26px;font-size:16px}
+:focus-visible{outline:3px solid #187057;outline-offset:3px}
+@media(max-width:810px){main{display:block}header div,main{padding:18px}section+section{margin-top:28px}pre{height:320px}header span{font-size:15px}}
+</style>
+<header><div><b>Fieldkit</b><span>Offline rule picker</span></div></header>
+<main>
+<section>
+<h1>Choose your rules</h1>
+<p>Start with Core. Add only the topics your project needs.</p>
+<label for="file">Instruction file</label>
+<select id="file">
+<option value="AGENTS.md">AGENTS.md · Shared</option>
+<option value="CLAUDE.md">CLAUDE.md · Claude Code</option>
+<option value="GEMINI.md">GEMINI.md · Gemini CLI</option>
+</select>
+<fieldset><legend>Topics</legend><div id="topics"></div></fieldset>
+<div class="bar"><button id="none">Core only</button><button id="all">All topics</button></div>
+</section>
+<section>
+<div class="bar"><h2><span id="name">Preview</span></h2><output id="size" aria-live="polite"></output></div>
+<pre id="preview" tabindex="0" aria-labelledby="name"></pre>
+<footer><button id="copy">Copy prompt</button><button id="download" class="primary">Download file</button></footer>
+<p id="status" role="status">Review existing instructions before adding these rules.</p>
+</section>
+</main>
+<noscript>Enable JavaScript for the picker or copy AGENTS.md from the repository.</noscript>
+<script>
+const sections = __FIELDKIT_RULES__;
+const get = id => document.getElementById(id);
+const inputs = Object.keys(sections).map(key => {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.value = key;
+  input.checked = input.disabled = key === 'core';
+  label.append(input, key[0].toUpperCase() + key.slice(1));
+  get('topics').append(label);
+  return input;
+});
+const preview = get('preview');
+const file = get('file');
+function update() {
+  const text = inputs.filter(i => i.checked).map(i => sections[i.value]).join('').trimEnd() + '\n';
+  preview.textContent = text;
+  preview.scrollTop = 0;
+  get('name').textContent = file.value;
+  get('size').textContent = text.trim().split(/\s+/).length + ' words · ' + new Blob([text]).size + ' bytes';
+  get('status').textContent = 'Review existing instructions before adding these rules.';
+}
+function choose(all) {
+  for (const input of inputs) input.checked = input.disabled || all;
+  update();
+}
+get('topics').onchange = file.onchange = update;
+get('none').onclick = () => choose(false);
+get('all').onclick = () => choose(true);
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(preview.textContent);
+    get('status').textContent = 'Copied to clipboard.';
+  } catch {
+    preview.focus();
+    window.getSelection().selectAllChildren(preview);
+    get('status').textContent = 'Clipboard unavailable. Copy the selected text manually.';
+  }
+};
+get('download').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([preview.textContent], {type:'text/markdown;charset=utf-8'}));
+  link.download = file.value;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  get('status').textContent = 'Requested ' + file.value + '. Check your downloads.';
+};
+update();
+</script>
+</html>

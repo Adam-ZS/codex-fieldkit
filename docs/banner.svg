@@ -1,20 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 244" width="1120" height="244"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290" width="1120" height="290"
      role="img" aria-labelledby="title desc">
-  <title id="title">Codex Fieldkit</title>
-  <desc id="desc">A terminal window in a stack of labeled folders.</desc>
-  <rect width="1120" height="244" rx="16" fill="#102e2c"/>
-  <g fill="#c3efd1" font-family="DejaVu Sans Mono,monospace" font-size="17" letter-spacing="3">
-    <text x="54" y="55">CLI / LINUX</text>
-    <text x="54" y="202">RULES + HOOKS + BROWSER</text>
+  <title id="title">Fieldkit</title>
+  <desc id="desc">One set of project rules branches into AGENTS.md, CLAUDE.md, GEMINI.md and plain text.</desc>
+  <rect width="1120" height="290" rx="18" fill="#102e2c"/>
+  <g font-family="DejaVu Sans Mono,monospace" fill="#c3efd1">
+    <text x="53" y="56" font-size="16" letter-spacing="3">FIELD NOTES / AI CODING AGENTS</text>
+    <text x="45" y="175" fill="#fff9e9" font-family="DejaVu Sans,sans-serif"
+          font-size="116" font-weight="bold" letter-spacing="-6">Fieldkit</text>
+    <text x="54" y="238" font-size="23">One rulebook. Any model.</text>
+    <g fill="none" stroke="#8cceac" stroke-width="3">
+      <path d="M697 145H768V67Q768 53 782 53H830M768 145v78q0 14 14 14h48M768 114h62m-62 62h62"/>
+      <rect x="830" y="31" width="230" height="44" rx="8"/>
+      <rect x="830" y="92" width="230" height="44" rx="8"/>
+      <rect x="830" y="154" width="230" height="44" rx="8"/>
+      <rect x="830" y="215" width="230" height="44" rx="8"/>
+    </g>
+    <g font-size="21" fill="#fff9e9" text-anchor="middle">
+      <text x="945" y="60">AGENTS.md</text><text x="945" y="121">CLAUDE.md</text>
+      <text x="945" y="183">GEMINI.md</text><text x="945" y="244">plain text</text>
+    </g>
   </g>
-  <text x="48" y="149" fill="#fff9e9" font-family="DejaVu Sans,sans-serif" font-size="88"
-        font-weight="bold" letter-spacing="-4">Codex Fieldkit</text>
   <g stroke="#102e2c" stroke-width="5" stroke-linejoin="round">
-    <path fill="#ffc763" d="M844 26h77l18 18h115v117H844z"/>
-    <path fill="#8cceac" d="M805 54h77l18 18h115v117H805z"/>
-    <rect x="766" y="86" width="210" height="132" rx="9" fill="#fff9e9"/>
-    <path d="M766 116h210m-185 29 20 18-20 18m37 0h37" fill="none"/>
+    <rect x="554" y="72" width="133" height="166" rx="12" fill="#8cceac"/>
+    <rect x="571" y="55" width="133" height="166" rx="12" fill="#ffc763"/>
+    <path d="M595 96l8 8 14-17m-22 48 8 8 14-17m-22 48 8 8 14-17m17-65h46m-46 39h46m-46 39h46" fill="none"/>
   </g>
-  <circle cx="785" cy="102" r="4" fill="#102e2c"/>
-  <circle cx="801" cy="102" r="4" fill="#102e2c"/>
 </svg>

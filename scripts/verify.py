@@ -19,15 +19,18 @@ def require(ok, label):
 
 def run(*args, stdin=""):
     return subprocess.run(args, input=stdin, text=True, check=True,
-                          stdout=subprocess.PIPE).stdout.strip()
+                          stdout=subprocess.PIPE, timeout=30).stdout.strip()
 
 
 for tool in ("rtk", "obscura", "obscura-worker"):
     require(shutil.which(tool) == str(root / "bin" / tool), tool + " path")
 
+require(run("rtk", "--version") == "rtk 1.4.0", "RTK version")
+require(run("obscura", "--version") == "obscura 0.3.0", "Obscura version")
 rules = (home / "AGENTS.md").read_text()
 require(f"@{home / 'RTK.md'}" in rules.splitlines() and
         "another agent's private workspace" in rules and
+        "rtk bypass" in rules and "Obscura" in rules and
         (home / "RTK.md").is_file(), "global rules and RTK reference")
 hooks = json.loads((home / "hooks.json").read_text())["hooks"]["PreToolUse"]
 require(any(h["command"] == "rtk hook codex" for g in hooks for h in g["hooks"]),
@@ -37,6 +40,8 @@ event = dict(hook_event_name="PreToolUse", permission_mode="default",
 reply = json.loads(run("rtk", "hook", "codex", stdin=json.dumps(event)))
 require(reply["hookSpecificOutput"]["updatedInput"]["command"] == "rtk git status",
         "RTK rewrite")
+require(run("rtk", "bypass", "printf", "first\n\nlast") == "first\n\nlast",
+        "RTK exact output")
 plugin = home / "plugins/cache/ponytail/ponytail/5.4.0"
 policy = plugin / "hooks/ponytail-instructions.js"
 mode = run("node", "-e", "console.log(require(process.argv[1]).getPonytailInstructions('full'))",
@@ -52,5 +57,14 @@ with tempfile.TemporaryDirectory() as tmp:
     url = "data:text/html,<script>document.title=6*7</script><h1>Ready</h1>"
     require(run("obscura", "fetch", url, "--eval", "document.title") == "42",
             "Obscura JavaScript")
+    form = ('data:text/html,<input><button>Apply</button><output></output>'
+            '<script>document.querySelector("button").onclick=()=>{'
+            'document.querySelector("output").textContent='
+            'document.querySelector("input").value}</script>')
+    click = ('(()=>{document.querySelector("input").value="Fieldkit";'
+             'document.querySelector("button").click();'
+             'return document.querySelector("output").textContent})()')
+    require(run("obscura", "fetch", form, "--eval", click) == "Fieldkit",
+            "Obscura DOM input and click")
     run("obscura", "fetch", url, "--screenshot", str(png))
     require(png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), "Obscura PNG")
